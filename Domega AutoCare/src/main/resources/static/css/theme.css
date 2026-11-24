@@ -1,0 +1,54 @@
+/* =========================================================
+   GLOBAL THEME — link this file first on EVERY page:
+     <link rel="stylesheet" href="/css/theme.css">
+   Change a value here and every page follows.
+   ========================================================= */
+
+:root {
+    /* --- Main colors --- */
+    --bg:            #FBF7EA;   /* page background (ivory) */
+    --text:          #2B0B10;   /* body text, outlines, shadows (dark cherry) */
+
+    /* --- Accents --- */
+    --accent:        #C8102E;   /* cherry red: header, hero, booking, buttons */
+    --on-accent:     #FBF7EA;   /* text on top of --accent */
+    --accent-2:      #B7D7E8;   /* powder blue: tags, buttons, scope section, footer */
+    --on-accent-2:   #2B0B10;   /* text on top of --accent-2 */
+
+    /* --- Photo placeholder stripes --- */
+    --stripe-a:      #EDE5D2;
+    --stripe-b:      #F6F0E1;
+
+    /* --- Type --- */
+    --font: 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+    /* --- Shape and spacing --- */
+    --line: 3px;                /* outline thickness */
+    --radius: 14px;             /* inputs, notices */
+    --radius-pill: 999px;       /* buttons */
+    --gutter: clamp(16px, 4vw, 28px);
+    --max: 1320px;              /* content width */
+}
+
+/* Base rules every page gets */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: clamp(16px, 1.1vw + 12px, 18px);
+    line-height: 1.45;
+}
+
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+
+.sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}

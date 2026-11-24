@@ -35,6 +35,7 @@ build/
 # Local configuration and generated files
 .env
 .env.*
+!.env.example
 *.log
 data/
 *.mv.db

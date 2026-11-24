@@ -22,6 +22,25 @@ The UI (HTML/CSS/JS/Bootstrap) comes later and will call this API; CORS is alrea
 3. `./mvnw spring-boot:run` starts the API. The SQLite file `pms.db` is created in the working directory.
 4. Open **http://localhost:8080/docs** (Swagger). `POST /api/auth/login`, copy the `token`, click **Authorize**, paste it.
 
+5. Open **http://localhost:8080** for the public home page (Domega Autocare).
+
+### Settings and secrets (.env)
+
+`application.properties` imports a `.env` file from the folder you start the app in. `.env` is gitignored;
+`.env.example` is the committed template. New machine: `cp .env.example .env`, then fill it in.
+Real environment variables (hosting dashboard, Docker `-e`) override `.env`. The API-key entries
+(PayMongo, Semaphore SMS, SMTP) are placeholders exposed as `app.keys.*`; no code uses them yet.
+
+### Home page and theme
+
+* Files: `src/main/resources/static/` → `index.html`, `css/theme.css`, `css/home.css`, `js/home.js`.
+* **Colors are global**: every page links `css/theme.css` first, and all colors come from its variables
+  (`--bg`, `--text`, `--accent`, `--accent-2`...). Change them there once.
+* The page reads `GET /api/public/packages` and `GET /api/public/site-info` (no login; read-only).
+  Shop name, address, hours and phone come from `SHOP_*` in `.env`.
+* The booking form does not create appointments yet: the API only lets staff book. It shows a "call us" message
+  until a public booking-request endpoint exists (see the TODO in `home.js`).
+
 If you change an entity later and the schema gets out of sync, stop the app and delete `pms.db` (dev only; it is recreated and re-seeded).
 
 ### Demo accounts (password `Password123!`)
@@ -60,6 +79,7 @@ Demo data also includes 3 mechanics and one customer (Ana Garcia, plate `ABC1234
 
 | Area | Endpoints |
 | --- | --- |
+| Public (no token) | `GET /api/public/packages`, `GET /api/public/site-info` |
 | Auth | `POST /api/auth/register`, `POST /api/auth/login` |
 | Profile | `GET/PUT /api/users/me`, `PUT /api/users/me/password` |
 | Customers | `GET/POST /api/customers` (`?q=`), `GET/PUT/DELETE /api/customers/{id}`, `GET /api/customers/{id}/vehicles` |
@@ -96,6 +116,8 @@ Configuration is by environment variable, so the same jar runs locally and onlin
 | `PMS_DB_PATH` | SQLite file location | `pms.db` |
 | `APP_DEMO_ENABLED` | Create demo accounts/data | `true` (Dockerfile sets `false`) |
 | `CORS_ALLOWED_ORIGINS` | Comma-separated front-end origins | localhost 3000/5173/8080 |
+| `SHOP_NAME`, `SHOP_ADDRESS`, `SHOP_HOURS`, `SHOP_PHONE` | Shown on the home page | placeholders |
+| `PAYMONGO_*`, `SEMAPHORE_*`, `SMTP_*` | Third-party keys (not used by code yet) | empty |
 
 Before going live: set `JWT_SECRET`, set `APP_DEMO_ENABLED=false`, serve over HTTPS, and put the SQLite file on a persistent disk/volume.
 With demo accounts off, create the first owner by registering, then promoting that user in the database (or run once with demo on, change the passwords, then turn it off).

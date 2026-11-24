@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Domega Autocare Services — Preventive maintenance</title>
+    <meta name="description" content="Domega Autocare does preventive maintenance only: oil, fluids, filters and tires.">
+    <meta name="theme-color" content="#C8102E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
+    <!-- theme.css first: global colors live there -->
+    <link rel="stylesheet" href="/css/theme.css">
+    <link rel="stylesheet" href="/css/home.css">
+    <script src="/js/home.js" defer></script>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header">
+    <nav class="nav wrap" aria-label="Main">
+        <a href="#top" class="brand">DOMEGA<span class="omega">Ω</span></a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+            <span class="sr-only">Menu</span>
+            <span class="bar"></span><span class="bar"></span>
+        </button>
+        <div class="nav-links" id="nav-links">
+            <a href="#menu">Packages</a>
+            <a href="#lift">On the lift</a>
+            <a href="#book" class="pill pill-ivory">Book now →</a>
+        </div>
+    </nav>
+</header>
+
+<main>
+<!-- ============ HERO ============ -->
+<section id="top" class="hero">
+    <div class="wrap hero-grid">
+        <div class="hero-copy">
+            <h1 class="display">Your car doesn't need a hero.</h1>
+            <div class="tag tag-blue tilt-l">It needs an oil change.</div>
+            <p class="lead">Domega does preventive maintenance only: oil, fluids, filters, tires.
+                The small jobs that keep the big ones from ever happening.</p>
+            <div class="btn-row">
+                <a href="#book" class="pill pill-blue lift">Get me on the lift →</a>
+                <a href="#menu" class="pill pill-ivory-dark lift">See the packages</a>
+            </div>
+        </div>
+        <div class="hero-frames">
+            <div class="frame-wrap frame-a bob">
+                <div class="ph lift" role="img" aria-label="Fresh oil pouring into the filler neck">
+                    <span>PHOTO — fresh oil pouring into the filler neck, tight crop</span>
+                </div>
+            </div>
+            <div class="frame-wrap frame-b bob bob-delay">
+                <div class="ph lift" role="img" aria-label="Hands pulling a dipstick">
+                    <span>PHOTO — hands pulling a dipstick, low angle</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ MOVING BANDS (words are filled in by home.js) ============ -->
+<div class="bands" aria-hidden="true">
+    <div class="band band-ivory"><div class="track run-left" data-marquee></div></div>
+    <div class="band band-blue"><div class="track run-right" data-marquee></div></div>
+</div>
+
+<!-- ============ PACKAGES (loaded from GET /api/public/packages) ============ -->
+<section id="menu" class="wrap section">
+    <div class="section-head">
+        <h2 class="display">The menu</h2>
+        <p>Three packages. Each one includes everything in the one before it.
+            Hover a card and it goes up on the lift.</p>
+    </div>
+    <div class="cards" id="cards" aria-live="polite">
+        <p class="cards-status">Loading packages…</p>
+    </div>
+</section>
+
+<!-- ============ SCOPE ============ -->
+<section class="scope">
+    <div class="wrap scope-grid">
+        <div class="scope-copy">
+            <h2 class="display">Dents? Paint? Crash?</h2>
+            <div class="tag tag-red tilt-r">Wrong garage.</div>
+            <p class="lead">We don't do repairs. We're the visit that keeps you from needing one.</p>
+        </div>
+        <div class="ph scope-photo lift" role="img" aria-label="A clean car rolling out of the bay">
+            <span>PHOTO — clean, undented car rolling out of the bay</span>
+        </div>
+    </div>
+</section>
+
+<!-- ============ ON THE LIFT (photo collage) ============ -->
+<section id="lift" class="wrap section">
+    <h2 class="display section-title">On the lift</h2>
+    <div class="collage">
+        <div class="ph lift c1" role="img" aria-label="Car on the lift from underneath"><span>PHOTO — car up on the lift, shot from underneath</span></div>
+        <div class="ph lift c2" role="img" aria-label="New filters on the bench"><span>PHOTO — row of new filters on the bench</span></div>
+        <div class="ph lift c3" role="img" aria-label="Torque wrench on a lug nut"><span>PHOTO — torque wrench on a lug nut</span></div>
+        <div class="ph lift c4" role="img" aria-label="Oil bottle"><span>PHOTO — oil bottle, vertical</span></div>
+        <div class="ph lift c5" role="img" aria-label="Tread depth gauge"><span>PHOTO — tread depth gauge in a groove</span></div>
+        <div class="ph lift c6" role="img" aria-label="Keys handed back"><span>PHOTO — keys handed back, service sticker on the windshield</span></div>
+    </div>
+</section>
+
+<!-- ============ BOOKING ============ -->
+<section id="book" class="book">
+    <div class="wrap book-grid">
+        <div class="book-info">
+            <h2 class="display">Book a slot</h2>
+            <p class="lead">
+                <span data-site="address">[YOUR ADDRESS]</span><br>
+                <span data-site="hours">[YOUR HOURS]</span><br>
+                <a data-site="phone" href="#">[YOUR PHONE NUMBER]</a>
+            </p>
+        </div>
+
+        <div class="book-form-wrap">
+            <div class="notice" id="book-notice" role="status" hidden></div>
+            <form class="book-form" id="book-form" novalidate>
+                <label>Name
+                    <input type="text" name="name" autocomplete="name" required>
+                </label>
+                <label>Mobile
+                    <input type="tel" name="mobile" autocomplete="tel" inputmode="tel" required>
+                </label>
+                <label>Car — make, model, year
+                    <input type="text" name="car" required>
+                </label>
+                <label>Odometer (km)
+                    <input type="text" name="odometer" inputmode="numeric">
+                </label>
+                <label>Package
+                    <select name="package" id="package-select" required>
+                        <option value="">Choose one…</option>
+                        <option value="Not sure">Not sure — help me pick</option>
+                    </select>
+                </label>
+                <label>Preferred date
+                    <input type="date" name="preferredDate">
+                </label>
+                <button type="submit" class="pill pill-blue lift submit">Get me on the lift →</button>
+            </form>
+        </div>
+    </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+    <div class="wrap footer-row">
+        <span data-site="name">Domega Autocare Services</span>
+        <span><span data-site="address">[YOUR ADDRESS]</span> · <span data-site="phone-text">[YOUR PHONE NUMBER]</span></span>
+    </div>
+    <div class="footer-giant" aria-hidden="true">DOMEGA<span class="omega">Ω</span></div>
+</footer>
+
+</body>
+</html>
