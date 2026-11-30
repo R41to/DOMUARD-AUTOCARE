@@ -11,6 +11,7 @@ public interface VehicleRepository extends JpaRepository<Vehicle, Long> {
     List<Vehicle> findByCustomerIdOrderByPlateNumberAsc(Long customerId);
     boolean existsByCustomerId(Long customerId);
     boolean existsByPlateNumber(String plateNumber);
+    java.util.Optional<Vehicle> findByPlateNumber(String plateNumber);
     boolean existsByPlateNumberAndIdNot(String plateNumber, Long id);
     boolean existsByVin(String vin);
     boolean existsByVinAndIdNot(String vin, Long id);

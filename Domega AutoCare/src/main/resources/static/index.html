@@ -27,6 +27,7 @@
         <div class="nav-links" id="nav-links">
             <a href="#menu">Packages</a>
             <a href="#lift">On the lift</a>
+            <a href="/app/">Staff login</a>
             <a href="#book" class="pill pill-ivory">Book now →</a>
         </div>
     </nav>
@@ -121,27 +122,86 @@
         <div class="book-form-wrap">
             <div class="notice" id="book-notice" role="status" hidden></div>
             <form class="book-form" id="book-form" novalidate>
-                <label>Name
-                    <input type="text" name="name" autocomplete="name" required>
-                </label>
-                <label>Mobile
-                    <input type="tel" name="mobile" autocomplete="tel" inputmode="tel" required>
-                </label>
-                <label>Car — make, model, year
-                    <input type="text" name="car" required>
-                </label>
-                <label>Odometer (km)
-                    <input type="text" name="odometer" inputmode="numeric">
-                </label>
-                <label>Package
-                    <select name="package" id="package-select" required>
-                        <option value="">Choose one…</option>
-                        <option value="Not sure">Not sure — help me pick</option>
-                    </select>
-                </label>
-                <label>Preferred date
-                    <input type="date" name="preferredDate">
-                </label>
+                <fieldset class="book-group">
+                    <legend>You</legend>
+                    <label>First name
+                        <input type="text" name="firstName" autocomplete="given-name" required maxlength="50">
+                        <small class="field-err" data-err="firstName"></small>
+                    </label>
+                    <label>Last name
+                        <input type="text" name="lastName" autocomplete="family-name" required maxlength="50">
+                        <small class="field-err" data-err="lastName"></small>
+                    </label>
+                    <label>Mobile
+                        <input type="tel" name="phone" autocomplete="tel" inputmode="tel" required pattern="[0-9+\(\)\- ]{7,20}" data-msg="Mobile number must be 7-20 digits." placeholder="0917 123 4567">
+                        <small class="field-err" data-err="phone"></small>
+                    </label>
+                    <label>Email <span class="opt">(optional)</span>
+                        <input type="email" name="email" autocomplete="email" maxlength="100">
+                        <small class="field-err" data-err="email"></small>
+                    </label>
+                </fieldset>
+                <fieldset class="book-group">
+                    <legend>Your car</legend>
+                    <label>Plate number
+                        <input type="text" name="plateNumber" required maxlength="15" placeholder="ABC 1234" autocapitalize="characters">
+                        <small class="field-err" data-err="plateNumber"></small>
+                    </label>
+                    <label>Make
+                        <input type="text" name="make" required maxlength="50" placeholder="Toyota">
+                        <small class="field-err" data-err="make"></small>
+                    </label>
+                    <label>Model
+                        <input type="text" name="model" required maxlength="50" placeholder="Vios">
+                        <small class="field-err" data-err="model"></small>
+                    </label>
+                    <label>Year
+                        <input type="number" name="year" required min="1950" max="2100" inputmode="numeric" placeholder="2019">
+                        <small class="field-err" data-err="year"></small>
+                    </label>
+                    <label>Fuel
+                        <select name="fuelType" required>
+                            <option value="GASOLINE">Gasoline</option><option value="DIESEL">Diesel</option><option value="HYBRID">Hybrid</option>
+                        </select>
+                    </label>
+                    <label>Transmission
+                        <select name="transmission" required>
+                            <option value="AUTOMATIC">Automatic</option><option value="MANUAL">Manual</option><option value="CVT">CVT</option>
+                        </select>
+                    </label>
+                    <label>Odometer (km) <span class="opt">(optional)</span>
+                        <input type="number" name="odometerKm" min="0" inputmode="numeric">
+                        <small class="field-err" data-err="odometerKm"></small>
+                    </label>
+                </fieldset>
+                <fieldset class="book-group">
+                    <legend>Your slot</legend>
+                    <label class="span-2">Package
+                        <select name="packageId" id="package-select" required>
+                            <option value="">Choose one…</option>
+                        </select>
+                        <small class="field-err" data-err="packageId"></small>
+                    </label>
+                    <label>Date
+                        <input type="date" name="date" id="book-date" required>
+                    </label>
+                    <label>Time
+                        <select name="time" required>
+                            <option value="08:00">8:00 AM</option><option value="09:00">9:00 AM</option><option value="10:00">10:00 AM</option>
+                            <option value="11:00">11:00 AM</option><option value="13:00">1:00 PM</option><option value="14:00">2:00 PM</option>
+                            <option value="15:00">3:00 PM</option><option value="16:00">4:00 PM</option>
+                        </select>
+                        <small class="field-err" data-err="scheduledAt"></small>
+                    </label>
+                    <label class="span-2">Anything we should know? <span class="opt">(optional)</span>
+                        <textarea name="notes" rows="2" maxlength="400" placeholder="e.g. squeaky brakes, aircon smells"></textarea>
+                    </label>
+                </fieldset>
+                <!-- Spam trap: hidden from people, bots fill it in. -->
+                <div class="hp" aria-hidden="true">
+                    <label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+                </div>
+                <div class="form-error" id="book-error" role="alert" hidden></div>
                 <button type="submit" class="pill pill-blue lift submit">Get me on the lift →</button>
             </form>
         </div>

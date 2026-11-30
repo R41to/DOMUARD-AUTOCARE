@@ -31,11 +31,31 @@ The UI (HTML/CSS/JS/Bootstrap) comes later and will call this API; CORS is alrea
 Real environment variables (hosting dashboard, Docker `-e`) override `.env`. The API-key entries
 (PayMongo, Semaphore SMS, SMTP) are placeholders exposed as `app.keys.*`; no code uses them yet.
 
+### Staff app (http://localhost:8080/app)
+
+Everything the API does, as screens. Sign in with a demo account (e.g. `admin@pms.test` / `Password123!`).
+
+* **Board** (`#/`): one day's cars in three lanes — Waiting, On the lift, Done — with a day picker.
+* **Appointments**: filter by status, mechanic and dates; **Book a PMS** (shows what's due for the vehicle).
+  Each appointment page runs the whole flow: reschedule, assign mechanic, check in (odometer), inspection checklist
+  (Good / Attention / Replace / N/A, with "mark every pending item Good"), work done with extra charges,
+  complete, record payments, printable receipt.
+* **Customers** and **Vehicles**: search, add, edit, delete (admin); each vehicle shows its upcoming PMS schedule
+  and maintenance history.
+* **Packages**: prices, intervals and service items (editing is admin-only). **Mechanics**: admin adds/edits/deactivates.
+* **Users** (admin): give new sign-ups staff access, promote to admin, delete.
+* **My profile**: change name or password.
+
+Files: `src/main/resources/static/app/` (`index.html`, `css/app.css`, `js/main.js` router, `js/api.js`, `js/ui.js`,
+one file per screen in `js/views/`). Bootstrap 5.3 and Bootstrap Icons are bundled in `static/vendor/` (no CDN).
+The token is kept in `sessionStorage`, so closing the tab signs you out. The app only hides buttons by role;
+the API still checks every request.
+
 ### Home page and theme
 
 * Files: `src/main/resources/static/` → `index.html`, `css/theme.css`, `css/home.css`, `js/home.js`.
-* **Colors are global**: every page links `css/theme.css` first, and all colors come from its variables
-  (`--bg`, `--text`, `--accent`, `--accent-2`...). Change them there once.
+* **Colors are global**: the homepage and the staff app both link `css/theme.css` first, and all colors come from its
+  variables (`--bg`, `--text`, `--accent`, `--accent-2`, plus `--ok`, `--warn`, `--caution` for status badges). Change them there once.
 * The page reads `GET /api/public/packages` and `GET /api/public/site-info` (no login; read-only).
   Shop name, address, hours and phone come from `SHOP_*` in `.env`.
 * The booking form does not create appointments yet: the API only lets staff book. It shows a "call us" message

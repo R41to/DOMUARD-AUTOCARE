@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Domega Shop — Staff</title>
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#C8102E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+    <!-- theme.css: the same global colors as the public homepage -->
+    <link rel="stylesheet" href="/css/theme.css">
+    <link rel="stylesheet" href="/app/css/app.css">
+</head>
+<body>
+
+<a class="visually-hidden-focusable skip-link" href="#view">Skip to content</a>
+
+<!-- Small screens only: slim top bar with the menu button. -->
+<header class="app-bar d-print-none" id="app-bar" hidden>
+    <button class="btn-menu" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar"
+            aria-controls="sidebar" aria-label="Open menu"><i class="bi bi-list"></i></button>
+    <a class="brand" href="#/">DOMEGA<span class="omega">Ω</span></a>
+    <a class="bar-user" href="#/profile" aria-label="My profile"><i class="bi bi-person-circle"></i></a>
+</header>
+
+<div class="app-shell" id="app-shell">
+    <!-- Sidebar: always visible on large screens, slides in on small ones -->
+    <aside class="offcanvas-lg offcanvas-start app-sidebar d-print-none" tabindex="-1" id="sidebar" aria-labelledby="sidebar-title" hidden>
+        <div class="sidebar-inner">
+            <div class="sidebar-top">
+                <a class="brand" href="#/" id="sidebar-title">DOMEGA<span class="omega">Ω</span><span class="brand-sub">Autocare · Shop</span></a>
+                <button type="button" class="btn-close btn-close-white d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Close menu"></button>
+            </div>
+            <nav aria-label="Main"><ul class="nav flex-column" id="nav-links"></ul></nav>
+            <div class="sidebar-user">
+                <a class="nav-user" href="#/profile" id="nav-user">
+                    <span class="avatar" aria-hidden="true"></span>
+                    <span class="who"><span class="name"></span><span class="role"></span></span>
+                </a>
+                <button class="btn-logout" type="button" id="btn-logout"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Log out</button>
+            </div>
+        </div>
+    </aside>
+
+    <main id="view" class="app-main" tabindex="-1" aria-live="polite">
+        <p class="text-muted">Loading…</p>
+    </main>
+</div>
+
+<!-- Shared modal used by every form -->
+<div class="modal fade" id="app-modal" tabindex="-1" aria-hidden="true" aria-labelledby="app-modal-title">
+    <div class="modal-dialog modal-dialog-scrollable modal-fullscreen-sm-down">
+        <div class="modal-content"></div>
+    </div>
+</div>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3" id="toasts"></div>
+
+<script src="/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script type="module" src="/app/js/main.js"></script>
+</body>
+</html>

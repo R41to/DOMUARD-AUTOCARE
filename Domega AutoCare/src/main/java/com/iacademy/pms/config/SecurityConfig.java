@@ -49,7 +49,11 @@ public class SecurityConfig {
                         // Public website: the page itself, its assets, and read-only shop info.
                         .requestMatchers(HttpMethod.GET, "/", "/index.html", "/favicon.ico",
                                 "/css/**", "/js/**", "/img/**").permitAll()
+                        // Staff app files are public; the data they load still needs a token.
+                        .requestMatchers(HttpMethod.GET, "/app", "/app/", "/app/**", "/vendor/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/public/**").permitAll()
+                        // The website's booking form (rate-limited, see BookingRateLimiter).
+                        .requestMatchers(HttpMethod.POST, "/api/public/bookings").permitAll()
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
                         // Any logged-in user may manage their own profile.
                         .requestMatchers("/api/users/me/**", "/api/users/me").authenticated()

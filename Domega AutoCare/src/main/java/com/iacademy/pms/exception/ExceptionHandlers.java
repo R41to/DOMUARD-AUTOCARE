@@ -11,6 +11,7 @@ import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.validation.method.ParameterErrors;
 import org.springframework.web.method.annotation.HandlerMethodValidationException;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.server.ResponseStatusException;
@@ -29,8 +30,28 @@ public class ExceptionHandlers {
         return ResponseEntity.badRequest().body(new ExceptionResponses(400, "Check the request fields",
                 System.currentTimeMillis(), fields));
     }
+    /**
+     * Raised instead of MethodArgumentNotValidException when the handler also validates a path variable
+     * (e.g. {@code @PathVariable @Min(1) long id} next to {@code @Valid @RequestBody}). Keep the field errors
+     * so the front end can show them next to the right inputs.
+     */
+    @ExceptionHandler(HandlerMethodValidationException.class)
+    public ResponseEntity<ExceptionResponses> methodValidation(HandlerMethodValidationException ex) {
+        var fields = new LinkedHashMap<String, String>();
+        ex.getParameterValidationResults().forEach(result -> {
+            if (result instanceof ParameterErrors errors) {
+                errors.getFieldErrors().forEach(e -> fields.putIfAbsent(e.getField(), e.getDefaultMessage()));
+            } else {
+                String name = result.getMethodParameter().getParameterName();
+                result.getResolvableErrors().forEach(e -> fields.putIfAbsent(name == null ? "request" : name, e.getDefaultMessage()));
+            }
+        });
+        if (fields.isEmpty()) return reply(HttpStatus.BAD_REQUEST, "Invalid request body or parameter");
+        return ResponseEntity.badRequest().body(new ExceptionResponses(400, "Check the request fields",
+                System.currentTimeMillis(), fields));
+    }
     @ExceptionHandler({HttpMessageNotReadableException.class, MethodArgumentTypeMismatchException.class,
-            HandlerMethodValidationException.class, ConstraintViolationException.class})
+            ConstraintViolationException.class})
     public ResponseEntity<ExceptionResponses> badRequest(Exception ex) {
         return reply(HttpStatus.BAD_REQUEST, "Invalid request body or parameter");
     }

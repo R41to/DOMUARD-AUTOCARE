@@ -104,28 +104,95 @@
             if (!res.ok) throw new Error(res.status);
             const packages = await res.json();
             cards.replaceChildren(...packages.map(packageCard));
-            const notSure = select.querySelector('option[value="Not sure"]');
-            packages.forEach((p) => select.insertBefore(el('option', { value: p.name, textContent: `${p.name} — ${peso.format(p.price)}` }), notSure));
+            packages.forEach((p) => select.append(el('option', { value: p.id, textContent: `${p.name} — ${peso.format(p.price)}` })));
         } catch {
             cards.replaceChildren(el('p', { className: 'cards-status', textContent: "Couldn't load the packages right now. Call us and we'll walk you through them." }));
         }
     }
 
-    // ---------- booking form ----------
-    // The API has no public booking endpoint yet (appointments are created by staff),
-    // so for now the form checks the fields and points the customer to the phone.
-    // TODO: POST to a public booking-request endpoint once the backend has one.
+    // ---------- booking form: POST /api/public/bookings creates a real appointment ----------
+    const when = new Intl.DateTimeFormat('en-PH', { weekday: 'long', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+    const localDate = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
     function setupBooking() {
         const form = document.getElementById('book-form');
         const notice = document.getElementById('book-notice');
-        form.addEventListener('submit', (e) => {
+        const errorBox = document.getElementById('book-error');
+        const date = document.getElementById('book-date');
+        const today = new Date();
+        const tomorrow = new Date(today); tomorrow.setDate(today.getDate() + 1);
+        const latest = new Date(today); latest.setDate(today.getDate() + 90);
+        date.min = localDate(today); date.max = localDate(latest); date.value = localDate(tomorrow);
+
+        const clearErrors = () => {
+            form.querySelectorAll('[data-err]').forEach((s) => { s.textContent = ''; });
+            form.querySelectorAll('[aria-invalid]').forEach((i) => i.removeAttribute('aria-invalid'));
+            errorBox.hidden = true;
+        };
+        const fieldError = (name, message) => {
+            const slot = form.querySelector(`[data-err="${name}"]`);
+            const input = form.elements[name] || (name === 'scheduledAt' ? form.elements.date : null);
+            if (input) input.setAttribute('aria-invalid', 'true');
+            if (slot) { slot.textContent = message; return true; }
+            return false;
+        };
+
+        form.addEventListener('submit', async (e) => {
             e.preventDefault();
-            if (!form.reportValidity()) return;
-            const name = form.elements.name.value.trim();
-            const phone = site?.phone || 'the shop';
-            notice.textContent = `Thanks, ${name}. Online booking isn't live yet — call or text ${phone} and we'll lock in your slot.`;
-            notice.hidden = false;
-            notice.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            clearErrors();
+            if (!form.checkValidity()) {
+                [...form.elements].filter((i) => i.name && !i.validity.valid).forEach((i) => fieldError(i.name, i.dataset.msg || i.validationMessage));
+                form.querySelector('[aria-invalid="true"]')?.focus();
+                return;
+            }
+            const f = form.elements;
+            const text = (name) => f[name].value.trim() || null;
+            const body = {
+                firstName: text('firstName'), lastName: text('lastName'), phone: text('phone'), email: text('email'),
+                plateNumber: text('plateNumber'), make: text('make'), model: text('model'),
+                year: Number(f.year.value), fuelType: f.fuelType.value, transmission: f.transmission.value,
+                odometerKm: f.odometerKm.value === '' ? null : Number(f.odometerKm.value),
+                packageId: Number(f.packageId.value),
+                scheduledAt: `${f.date.value}T${f.time.value}:00`,
+                notes: text('notes'), website: f.website.value || null
+            };
+            const button = form.querySelector('.submit');
+            button.disabled = true;
+            button.textContent = 'Booking…';
+            try {
+                const res = await fetch('/api/public/bookings', {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) {
+                    const errors = Object.entries(data.fieldErrors || {});
+                    const unshown = errors.filter(([name, message]) => !fieldError(name, message));
+                    if (!errors.length || unshown.length) {
+                        errorBox.textContent = errors.length ? unshown.map(([, m]) => m).join(' ')
+                            : (data.message || 'Something went wrong. Please try again or call the shop.');
+                        errorBox.hidden = false;
+                        errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    } else {
+                        form.querySelector('[aria-invalid="true"]')?.focus();
+                    }
+                    return;
+                }
+                notice.className = 'notice success';
+                notice.replaceChildren(
+                    el('strong', { textContent: `You're on the lift, ${body.firstName}!` }),
+                    el('span', { textContent: `${data.packageName} for ${data.plateNumber}, ${when.format(new Date(data.scheduledAt))}. ` +
+                        `Reference #${data.reference} · ${peso.format(data.quotedPrice)}. ` +
+                        `Need to change it? Call ${site?.phone || 'the shop'}.` }));
+                notice.hidden = false;
+                form.hidden = true;
+                notice.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            } catch {
+                errorBox.textContent = `We couldn't reach the server. Please try again or call ${site?.phone || 'the shop'}.`;
+                errorBox.hidden = false;
+            } finally {
+                button.disabled = false;
+                button.textContent = 'Get me on the lift →';
+            }
         });
     }
 

@@ -251,6 +251,24 @@ a:hover { opacity: .8; }
     background-size: 6px 6px; background-repeat: no-repeat;
     padding-right: 40px;
 }
+.book-group { grid-column: 1 / -1; border: 0; padding: 0; margin: 0; min-width: 0;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; }
+.book-group legend { grid-column: 1 / -1; float: left; width: 100%; padding: 0 0 6px; margin: 6px 0 2px;
+    font-weight: 800; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-2);
+    border-bottom: 2px solid color-mix(in srgb, var(--on-accent) 35%, transparent); }
+.book-form .span-2 { grid-column: 1 / -1; }
+.book-form .opt { font-weight: 500; opacity: .75; }
+.book-form textarea { font: 500 17px var(--font); background: var(--bg); color: var(--text);
+    border: var(--line) solid var(--text); border-radius: var(--radius); padding: 12px 16px; width: 100%; resize: vertical; }
+.book-form .field-err { color: var(--on-accent); font-weight: 600; font-size: 14px; min-height: 0; }
+.book-form .field-err:empty { display: none; }
+.book-form .field-err::before { content: "⚠ "; }
+.book-form [aria-invalid="true"] { border-color: var(--accent-2); box-shadow: 0 0 0 3px var(--accent-2); }
+.book-form .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.form-error { grid-column: 1 / -1; background: var(--bg); color: var(--text); border: var(--line) solid var(--text);
+    border-radius: var(--radius); padding: 12px 16px; font-weight: 600; }
+.notice.success { font-size: 18px; }
+.notice.success strong { display: block; font-size: 24px; font-weight: 800; letter-spacing: -0.01em; }
 .book-form .submit { grid-column: 1 / -1; justify-self: start; font-size: 22px; padding: 16px 30px; }
 .err { color: var(--bg); background: var(--text); padding: 4px 8px; border-radius: 6px; font-weight: 500; align-self: flex-start; }
 .notice {
@@ -305,7 +323,7 @@ a:hover { opacity: .8; }
     .card:nth-child(odd)  { transform: rotate(-0.6deg); }
     .card:nth-child(even) { transform: rotate(0.6deg); }
 
-    .book-form { grid-template-columns: 1fr; }
+    .book-form, .book-group { grid-template-columns: 1fr; }
     .book-form .submit { justify-self: stretch; }
 
     .footer-row { flex-direction: column; }

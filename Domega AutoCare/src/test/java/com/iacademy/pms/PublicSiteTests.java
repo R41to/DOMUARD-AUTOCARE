@@ -15,6 +15,15 @@ class PublicSiteTests extends AbstractApiTest {
         mvc.perform(MockMvcRequestBuilders.get("/js/home.js")).andExpect(status().isOk());
     }
 
+    @Test void staffAppFilesArePublicButItsDataIsNot() throws Exception {
+        mvc.perform(MockMvcRequestBuilders.get("/app")).andExpect(status().isFound())
+                .andExpect(header().string("Location", "/app/index.html"));
+        mvc.perform(MockMvcRequestBuilders.get("/app/index.html")).andExpect(status().isOk());
+        mvc.perform(MockMvcRequestBuilders.get("/app/js/main.js")).andExpect(status().isOk());
+        mvc.perform(MockMvcRequestBuilders.get("/vendor/bootstrap/bootstrap.min.css")).andExpect(status().isOk());
+        mvc.perform(MockMvcRequestBuilders.get("/api/appointments")).andExpect(status().isUnauthorized());
+    }
+
     @Test void publicPackagesNeedNoToken() throws Exception {
         mvc.perform(MockMvcRequestBuilders.get("/api/public/packages"))
                 .andExpect(status().isOk())

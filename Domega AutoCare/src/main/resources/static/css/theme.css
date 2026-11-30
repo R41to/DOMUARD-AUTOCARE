@@ -15,6 +15,13 @@
     --accent-2:      #B7D7E8;   /* powder blue: tags, buttons, scope section, footer */
     --on-accent-2:   #2B0B10;   /* text on top of --accent-2 */
 
+    /* --- Surfaces and status colors (staff app) --- */
+    --surface:       #FFFFFF;   /* cards, tables, inputs */
+    --ok:            #9BD8A6;   /* completed, paid, good */
+    --warn:          #FFD36E;   /* in progress, due soon, partial */
+    --caution:       #FFB27A;   /* needs attention */
+    --muted-fill:    #E4E0D6;   /* cancelled, not applicable */
+
     /* --- Photo placeholder stripes --- */
     --stripe-a:      #EDE5D2;
     --stripe-b:      #F6F0E1;

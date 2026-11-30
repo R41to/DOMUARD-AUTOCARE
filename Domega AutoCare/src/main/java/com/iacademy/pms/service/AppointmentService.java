@@ -61,6 +61,18 @@ public class AppointmentService {
 
     @Transactional
     public AppointmentResponse create(AppointmentRequest r) {
+        return create(r, currentUser.getAuthenticatedUser().getUsername());
+    }
+
+    /** Booked by a customer on the public website: no signed-in user, so it is marked as "website". */
+    @Transactional
+    public AppointmentResponse createOnline(AppointmentRequest r) {
+        return create(r, ONLINE_BOOKING);
+    }
+
+    public static final String ONLINE_BOOKING = "website";
+
+    private AppointmentResponse create(AppointmentRequest r, String createdBy) {
         Vehicle vehicle = vehicles.require(r.vehicleId());
         ServicePackage pkg = requireActivePackage(r.packageId());
         Mechanic mechanic = r.mechanicId() == null ? null : requireActiveMechanic(r.mechanicId());
@@ -75,7 +87,7 @@ public class AppointmentService {
         a.setStatus(AppointmentStatus.SCHEDULED);
         a.setQuotedPrice(Money.of(pkg.getPrice())); // price is locked in at booking
         a.setNotes(Text.trimToNull(r.notes()));
-        a.setCreatedBy(currentUser.getAuthenticatedUser().getUsername());
+        a.setCreatedBy(createdBy);
         return detail(appointments.save(a));
     }
 
